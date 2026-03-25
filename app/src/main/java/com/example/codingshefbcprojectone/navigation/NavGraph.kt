@@ -16,7 +16,11 @@ fun NavGraph(navController: NavHostController, modifier: Modifier = Modifier) {
         startDestination = BottomNavItem.Home.route,
                 modifier = modifier
     ) {
-        composable(BottomNavItem.Home.route) { HomeScreen() }
+        composable(BottomNavItem.Home.route) {
+            HomeScreen(onNavigateToSearch = {
+                navController.navigate(BottomNavItem.Search.route)
+            })
+        }
         composable(BottomNavItem.Search.route) { SearchScreen() }
         composable(BottomNavItem.Saved.route) { SavedScreen() }
     }

@@ -19,10 +19,12 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.foundation.*
 import com.example.codingshefbcprojectone.CategorySection
 import com.example.codingshefbcprojectone.QuoteSection
+import androidx.navigation.NavController
+import androidx.navigation.ui.NavigationUiSaveStateControl
 
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onNavigateToSearch: () -> Unit = {}) {
 //    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
 //        Text("Home Screen")
 //    }
@@ -64,7 +66,7 @@ fun HomeScreen() {
         }
 
         item {
-            SectionHeader("Latest Quotes")
+            SectionHeader("Latest Quotes", onViewAllClick = onNavigateToSearch)
             Spacer(modifier = Modifier.height(12.dp))
         }
 
@@ -74,7 +76,7 @@ fun HomeScreen() {
         }
 
         item {
-            SectionHeader("Catergories")
+            SectionHeader("Catergories", onViewAllClick = onNavigateToSearch)
             Spacer(modifier = Modifier.height(12.dp))
         }
 
@@ -110,8 +112,30 @@ fun BannerCard() {
 
 /*Section Header*/
 
+//@Composable
+//fun SectionHeader(title: String) {
+//    Row(
+//        modifier = Modifier.fillMaxWidth(),
+//        horizontalArrangement = Arrangement.SpaceBetween
+//    ) {
+//        Text(
+//            text = title,
+//            fontWeight = FontWeight.Bold,
+//            fontSize = 18.sp
+//        )
+//
+//        Text(
+//            text = "View All",
+//            color = Color(0xFF3F51B5)
+//        )
+//    }
+//}
 @Composable
-fun SectionHeader(title: String) {
+//fun SectionHeader(
+//    title: String,
+//    navController: NavController
+//)
+fun SectionHeader(title: String, onViewAllClick: () -> Unit = {}) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween
@@ -124,8 +148,8 @@ fun SectionHeader(title: String) {
 
         Text(
             text = "View All",
-            color = Color(0xFF3F51B5)
+            color = Color(0xFF3F51B5),
+            modifier = Modifier.clickable { onViewAllClick() }
         )
     }
 }
-
