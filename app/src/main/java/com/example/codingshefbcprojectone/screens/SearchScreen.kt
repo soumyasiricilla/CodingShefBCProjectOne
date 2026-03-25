@@ -26,12 +26,15 @@ import com.example.codingshefbcprojectone.CategoryRow
 import com.example.codingshefbcprojectone.QuoteCard
 import com.example.codingshefbcprojectone.getQuotes
 import androidx.compose.runtime.*
+import com.example.codingshefbcprojectone.Quote
+
+
 
 
 
 
 @Composable
-fun SearchScreen() {
+fun SearchScreen(savedQuotes: List<Quote> = emptyList(), onToggleSave: (Quote) -> Unit = {}) {
 //    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
 //        Text("Search Screen")
 //    }
@@ -77,12 +80,13 @@ fun SearchScreen() {
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 items(filteredQuotes) { quote ->
-                    QuoteCard(quote)
+                    QuoteCard(
+                        quote = quote,
+                        isSaved = savedQuotes.contains(quote),
+                        onToggleSave = { onToggleSave(quote) }
+                    )
                 }
 
-//                items(getQuotes()) { quote ->
-//                    QuoteCard(quote)
-//                }
             }
         }
 

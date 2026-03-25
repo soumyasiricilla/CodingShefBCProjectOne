@@ -31,6 +31,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.codingshefbcprojectone.ui.theme.CodingShefBCProjectOneTheme
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material.icons.filled.Favorite
+
 
 
 
@@ -42,7 +46,7 @@ data class Quote(
 )
 
 @Composable
-fun QuoteCard(quote: Quote) {
+fun QuoteCard(quote: Quote, isSaved: Boolean = false, onToggleSave: () -> Unit) {
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFFF2EDE7)),
@@ -96,8 +100,12 @@ fun QuoteCard(quote: Quote) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                IconButton(onClick = {}) {
-                    Icon(Icons.Default.FavoriteBorder, contentDescription = null)
+                IconButton(onClick = onToggleSave) {
+                    Icon(
+                        imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                        contentDescription = null,
+                        tint = if (isSaved) Color.Red else LocalContentColor.current
+                    )
                 }
 
                 IconButton(onClick = {}) {
